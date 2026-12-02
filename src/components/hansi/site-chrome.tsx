@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/hansi-logo.png";
-import { cateringLink, getSocials, getTalabatHours } from "@/lib/hansi";
+import { cateringLink, getSocials } from "@/lib/hansi";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { ARABIC_ENABLED, useLanguage } from "@/lib/i18n/language-provider";
-import { AnchorButton, SoonPill, Squiggle } from "./bits";
+import { AnchorButton, Squiggle } from "./bits";
 
 function useNav() {
   const { t } = useTranslation();
@@ -198,19 +198,15 @@ export function Footer() {
 
         <div>
           <h3 className="font-display text-sm uppercase tracking-widest text-primary">
-            {t("footer.hungry")}
+            {t("footer.findUs")}
           </h3>
-          <p className="mt-3 text-sm text-cream/80">
-            {lang === "ar"
-              ? "اطلب هانزي على طلبات ونوصل لك الدوغ."
-              : "Order HANSI on Talabat and we’ll get the dogs to you."}
-          </p>
-          <SoonPill className="mt-4 border-cream/30 bg-transparent text-cream/80">
-            {t("footer.orderTalabat")}
-          </SoonPill>
-          <p className="mt-3 font-display text-[11px] uppercase tracking-wide text-primary">
-            {getTalabatHours(lang)}
-          </p>
+          <p className="mt-3 text-sm text-cream/80">{t("footer.findUsBody")}</p>
+          <Link
+            to="/where-we-are"
+            className="pop-sm press mt-4 inline-flex items-center rounded-full bg-primary px-5 py-3 font-display text-sm uppercase tracking-wide text-primary-foreground"
+          >
+            {t("footer.findUsCta")}
+          </Link>
         </div>
       </div>
       <div className="border-t border-cream/20 py-5 text-center font-display text-[10px] uppercase tracking-[0.3em] text-cream/60">

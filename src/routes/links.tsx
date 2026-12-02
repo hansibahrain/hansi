@@ -52,13 +52,6 @@ function useItems(): Item[] {
       emoji: "📸",
     },
     {
-      label: "Book HANSI for your event",
-      labelAr: "احجز هانزي لفعاليتك",
-      to: "/catering",
-      tone: "mustard",
-      emoji: "🎉",
-    },
-    {
       label: "Rate your experience",
       labelAr: "قيّم تجربتك",
       to: "/feedback",
@@ -82,6 +75,13 @@ function useItems(): Item[] {
       tone: "cream",
       emoji: "✉️",
     },
+    {
+      label: "Book HANSI for your event",
+      labelAr: "احجز هانزي لفعاليتك",
+      to: "/catering",
+      tone: "mustard",
+      emoji: "🎉",
+    },
   ];
 }
 
@@ -98,8 +98,13 @@ function Row({ item }: { item: Item }) {
         {item.emoji}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block font-display text-base uppercase tracking-wide">{item.label}</span>
-        <span className="block font-arabic text-sm font-bold leading-tight" dir="rtl">
+        <span className="block font-display text-lg uppercase leading-tight tracking-wide sm:text-2xl">
+          {item.label}
+        </span>
+        <span
+          className="mt-0.5 block font-arabic text-sm font-bold leading-tight opacity-80"
+          dir="rtl"
+        >
           {item.labelAr}
         </span>
         {item.note ? (

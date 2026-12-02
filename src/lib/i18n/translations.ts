@@ -18,6 +18,9 @@ export const translations = {
       wander: "Wander off",
       sayHi: "Say hi",
       hungry: "Hungry?",
+      findUs: "Find us",
+      findUsBody: "Catch HANSI at Wen w Bkm 7, Bahrain International Circuit, 2 – 19 December.",
+      findUsCta: "Booth 062 →",
       orderTalabat: "Soon on Talabat",
       copyright: "© {year} HANSI · Good dogs only",
     },
@@ -65,8 +68,8 @@ export const translations = {
     hansiMenu: {
       title: "The HANSI Menu",
       titleAr: "قائمة هانزي",
-      order: "Order on WhatsApp",
-      catering: "Book us for an event",
+      findUs: "Find us at Wen w Bkm 7 · Booth 062",
+      findUsAr: "لقونا في وين وبكم ٧ · جناح ٠٦٢",
     },
     links: {
       sticker: "Everything in one place",
@@ -291,8 +294,8 @@ export const translations = {
     hansiMenu: {
       title: "قائمة هانزي",
       titleAr: "The HANSI Menu",
-      order: "اطلب على واتساب",
-      catering: "احجزنا لفعاليتك",
+      findUs: "لقونا في وين وبكم ٧ · جناح ٠٦٢",
+      findUsAr: "Find us at Wen w Bkm 7 · Booth 062",
     },
     links: {
       sticker: "كل شي في مكان واحد",

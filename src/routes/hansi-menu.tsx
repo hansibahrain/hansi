@@ -4,9 +4,8 @@ import signatureDogs from "@/assets/menu-card/1-signature-dogs.jpg";
 import cornDogs from "@/assets/menu-card/2-corn-dogs.jpg";
 import addOns from "@/assets/menu-card/3-add-ons.jpg";
 import drinks from "@/assets/menu-card/4-drinks.jpg";
-import { getCateringLink, getOrderLink } from "@/lib/hansi";
 import { useTranslation } from "@/lib/i18n/use-translation";
-import { AnchorButton } from "@/components/hansi/bits";
+import { LinkButton } from "@/components/hansi/bits";
 
 export const Route = createFileRoute("/hansi-menu")({
   head: () => ({
@@ -36,7 +35,7 @@ const pages = [
 ];
 
 function HansiMenu() {
-  const { t, lang } = useTranslation();
+  const { t } = useTranslation();
 
   return (
     <section className="mx-auto max-w-2xl px-4 pt-8 pb-16">
@@ -73,13 +72,13 @@ function HansiMenu() {
         ))}
       </div>
 
-      <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <AnchorButton href={getOrderLink(lang)} size="lg" tone="ketchup">
-          {t("hansiMenu.order")}
-        </AnchorButton>
-        <AnchorButton href={getCateringLink(lang)} size="lg" tone="cream">
-          {t("hansiMenu.catering")}
-        </AnchorButton>
+      <div className="mt-8 text-center">
+        <LinkButton to="/where-we-are" size="lg" tone="ketchup">
+          {t("hansiMenu.findUs")}
+        </LinkButton>
+        <p className="mt-3 font-arabic text-sm font-bold" dir="rtl">
+          {t("hansiMenu.findUsAr")}
+        </p>
       </div>
     </section>
   );
