@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as CateringRouteImport } from './routes/catering'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FeedbackRouteImport } from './routes/feedback'
+import { Route as HansiMenuRouteImport } from './routes/hansi-menu'
 import { Route as LinksRouteImport } from './routes/links'
 import { Route as MenuRouteImport } from './routes/menu'
 import { Route as WhereWeAreRouteImport } from './routes/where-we-are'
@@ -43,6 +44,11 @@ const FeedbackRoute = FeedbackRouteImport.update({
   path: '/feedback',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HansiMenuRoute = HansiMenuRouteImport.update({
+  id: '/hansi-menu',
+  path: '/hansi-menu',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LinksRoute = LinksRouteImport.update({
   id: '/links',
   path: '/links',
@@ -65,6 +71,7 @@ export interface FileRoutesByFullPath {
   '/catering': typeof CateringRoute
   '/contact': typeof ContactRoute
   '/feedback': typeof FeedbackRoute
+  '/hansi-menu': typeof HansiMenuRoute
   '/links': typeof LinksRoute
   '/menu': typeof MenuRoute
   '/where-we-are': typeof WhereWeAreRoute
@@ -75,6 +82,7 @@ export interface FileRoutesByTo {
   '/catering': typeof CateringRoute
   '/contact': typeof ContactRoute
   '/feedback': typeof FeedbackRoute
+  '/hansi-menu': typeof HansiMenuRoute
   '/links': typeof LinksRoute
   '/menu': typeof MenuRoute
   '/where-we-are': typeof WhereWeAreRoute
@@ -86,6 +94,7 @@ export interface FileRoutesById {
   '/catering': typeof CateringRoute
   '/contact': typeof ContactRoute
   '/feedback': typeof FeedbackRoute
+  '/hansi-menu': typeof HansiMenuRoute
   '/links': typeof LinksRoute
   '/menu': typeof MenuRoute
   '/where-we-are': typeof WhereWeAreRoute
@@ -98,6 +107,7 @@ export interface FileRouteTypes {
     | '/catering'
     | '/contact'
     | '/feedback'
+    | '/hansi-menu'
     | '/links'
     | '/menu'
     | '/where-we-are'
@@ -108,6 +118,7 @@ export interface FileRouteTypes {
     | '/catering'
     | '/contact'
     | '/feedback'
+    | '/hansi-menu'
     | '/links'
     | '/menu'
     | '/where-we-are'
@@ -118,6 +129,7 @@ export interface FileRouteTypes {
     | '/catering'
     | '/contact'
     | '/feedback'
+    | '/hansi-menu'
     | '/links'
     | '/menu'
     | '/where-we-are'
@@ -129,6 +141,7 @@ export interface RootRouteChildren {
   CateringRoute: typeof CateringRoute
   ContactRoute: typeof ContactRoute
   FeedbackRoute: typeof FeedbackRoute
+  HansiMenuRoute: typeof HansiMenuRoute
   LinksRoute: typeof LinksRoute
   MenuRoute: typeof MenuRoute
   WhereWeAreRoute: typeof WhereWeAreRoute
@@ -171,6 +184,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FeedbackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hansi-menu': {
+      id: '/hansi-menu'
+      path: '/hansi-menu'
+      fullPath: '/hansi-menu'
+      preLoaderRoute: typeof HansiMenuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/links': {
       id: '/links'
       path: '/links'
@@ -201,6 +221,7 @@ const rootRouteChildren: RootRouteChildren = {
   CateringRoute: CateringRoute,
   ContactRoute: ContactRoute,
   FeedbackRoute: FeedbackRoute,
+  HansiMenuRoute: HansiMenuRoute,
   LinksRoute: LinksRoute,
   MenuRoute: MenuRoute,
   WhereWeAreRoute: WhereWeAreRoute,

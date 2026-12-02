@@ -1,22 +1,22 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import logo from "@/assets/hansi-logo.png";
-import { EMAIL, WHATSAPP_NUMBER, getCateringLink, getTalabatHours } from "@/lib/hansi";
+import { EMAIL, WHATSAPP_NUMBER, getCateringLink } from "@/lib/hansi";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { Sticker } from "@/components/hansi/bits";
 
 export const Route = createFileRoute("/links")({
   head: () => ({
     meta: [
-      { title: "HANSI — All Our Links" },
+      { title: "HANSI — All Our Links | كل روابط هانزي" },
       {
         name: "description",
         content:
-          "Order on Talabat, follow @hansi.bh, book HANSI for your event, send us feedback — every HANSI link in one place.",
+          "The HANSI menu, Instagram, event bookings, WhatsApp and email — every HANSI link in one place.",
       },
       { property: "og:title", content: "HANSI — All our links" },
       {
         property: "og:description",
-        content: "Order, follow, book an event or tell us how we did.",
+        content: "The menu, Instagram, event bookings, WhatsApp and email.",
       },
     ],
   }),
@@ -25,44 +25,63 @@ export const Route = createFileRoute("/links")({
 
 type Item = {
   label: string;
+  /** Arabic shown under the English, since this page serves both languages. */
+  labelAr: string;
   note?: string;
   href?: string;
   to?: string;
-  /** Not live yet: shown as a plain row instead of a link. */
-  soon?: boolean;
   tone: "mustard" | "ketchup" | "cream";
   emoji: string;
 };
 
 function useItems(): Item[] {
-  const { t, lang } = useTranslation();
   return [
     {
-      label: t("links.talabat"),
-      note: getTalabatHours(lang),
-      soon: true,
-      tone: "cream",
-      emoji: "🛵",
+      label: "Hansi Menu",
+      labelAr: "قائمة هانزي",
+      to: "/hansi-menu",
+      tone: "mustard",
+      emoji: "🌭",
     },
-    { label: t("links.menu"), to: "/menu", tone: "mustard", emoji: "🌭" },
     {
-      label: t("links.instagram"),
+      label: "Follow on Instagram",
+      labelAr: "تابعنا على إنستغرام",
       note: "@hansi.bh",
       href: "https://instagram.com/hansi.bh",
       tone: "cream",
       emoji: "📸",
     },
     {
-      label: t("links.whatsapp"),
+      label: "Book HANSI for your event",
+      labelAr: "احجز هانزي لفعاليتك",
+      to: "/catering",
+      tone: "mustard",
+      emoji: "🎉",
+    },
+    {
+      label: "Rate your experience",
+      labelAr: "قيّم تجربتك",
+      to: "/feedback",
+      tone: "cream",
+      emoji: "⭐",
+    },
+    { label: "Our website", labelAr: "موقعنا", to: "/", tone: "cream", emoji: "🏠" },
+    {
+      label: "WhatsApp us",
+      labelAr: "راسلنا على واتساب",
       note: "+973 3451 6681",
       href: `https://wa.me/${WHATSAPP_NUMBER}`,
       tone: "cream",
       emoji: "💬",
     },
-    { label: t("links.catering"), to: "/catering", tone: "mustard", emoji: "🎉" },
-    { label: t("links.feedback"), to: "/feedback", tone: "cream", emoji: "⭐" },
-    { label: t("links.email"), note: EMAIL, href: `mailto:${EMAIL}`, tone: "cream", emoji: "✉️" },
-    { label: t("links.website"), to: "/", tone: "cream", emoji: "🏠" },
+    {
+      label: "Email us",
+      labelAr: "راسلنا بالإيميل",
+      note: EMAIL,
+      href: `mailto:${EMAIL}`,
+      tone: "cream",
+      emoji: "✉️",
+    },
   ];
 }
 
@@ -80,25 +99,21 @@ function Row({ item }: { item: Item }) {
       </span>
       <span className="min-w-0 flex-1">
         <span className="block font-display text-base uppercase tracking-wide">{item.label}</span>
+        <span className="block font-arabic text-sm font-bold leading-tight" dir="rtl">
+          {item.labelAr}
+        </span>
         {item.note ? (
-          <span className="block text-xs font-semibold opacity-70">{item.note}</span>
+          <span className="mt-0.5 block text-xs font-semibold opacity-70">{item.note}</span>
         ) : null}
       </span>
       <span aria-hidden="true" className="font-display text-lg">
-        {item.soon ? "⏳" : "→"}
+        →
       </span>
     </>
   );
 
   const className = `pop press flex w-full items-center gap-4 rounded-3xl px-5 py-4 text-start hover:-rotate-1 ${toneMap[item.tone]}`;
 
-  if (item.soon) {
-    return (
-      <div aria-disabled="true" className={`${className} opacity-70`}>
-        {inner}
-      </div>
-    );
-  }
   if (item.to) {
     return (
       <Link to={item.to} className={className}>
@@ -132,7 +147,13 @@ function Links() {
           <Sticker className="bg-secondary text-secondary-foreground">{t("links.sticker")}</Sticker>
         </div>
         <h1 className="mt-4 text-5xl leading-[0.85] uppercase sm:text-6xl">{t("links.title")}</h1>
+        <p className="mt-2 font-arabic text-2xl font-bold" dir="rtl">
+          كل روابطنا
+        </p>
         <p className="mt-3 text-muted-foreground">{t("links.body")}</p>
+        <p className="mt-1 font-arabic text-sm text-muted-foreground" dir="rtl">
+          القائمة، إنستغرام، حجز الفعاليات، وطرق التواصل معنا.
+        </p>
       </div>
 
       <div className="mt-8 grid gap-3">

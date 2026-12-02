@@ -5,7 +5,7 @@ export const WHATSAPP_NUMBER = "97334516681";
 /** Ordering happens on Talabat — swap this for the exact HANSI store link once it's live. */
 export const TALABAT_LINK = "https://www.talabat.com/bahrain";
 
-export const EMAIL = "hansi.bahrain@gmail.com";
+export const EMAIL = "hello@hansibh.com";
 
 /** Talabat delivery hours, shown next to every Talabat link. */
 export function getTalabatHours(lang: Lang) {
